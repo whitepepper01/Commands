@@ -1,0 +1,4 @@
+nxc smb $TARGET -u 'user' -p 'password' --share 'SHARE' --dir (* I think --ls works too*)
+  Read ouput, can enumerate further or get-file
+nxc smb $TARGET -u 'user' -p 'password' --share 'SHARE' --get-file 'file' 'local_file'
+  For 'local file', this is what the file will be named on your desktop
