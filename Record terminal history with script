@@ -1,0 +1,2 @@
+script -qf terminal.log
+  type 'exit' in terminal when done
