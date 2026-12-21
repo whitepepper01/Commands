@@ -1,0 +1,21 @@
+python -c 'import pty; pty.spawn("/bin/bash")'
+  Ctrl + Z
+  stty raw -echo
+  fg
+
+  Should be back in reverse shell
+  export TERM=xterm 
+  stty size -> Insert numbers into correct spots. Goes rows then columns.
+  stty rows <num> columns <cols>
+  
+
+  
+python3 -c 'import pty;pty.spawn("/bin/bash")'
+  Ctrl + Z
+  stty raw -echo
+  fg
+
+  Should be back in reverse shell
+  export TERM=xterm 
+  stty size -> Insert numbers into correct spots. Goes rows then columns.
+  stty rows <num> columns <cols>
