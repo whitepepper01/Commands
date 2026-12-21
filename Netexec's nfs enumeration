@@ -1,0 +1,3 @@
+nxc nfs $TARGET
+
+nxc nfs $TARGET --enum_shares
