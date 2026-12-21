@@ -1,0 +1,5 @@
+Move file to machine
+
+Import-Module .\PowerView.ps1
+
+Invoke-AllChecks
