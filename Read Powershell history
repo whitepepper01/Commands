@@ -1,0 +1,3 @@
+Get-Content (Get-PSReadLineOption).HistorySavePath
+
+powershell -c type $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
