@@ -1,0 +1,15 @@
+/etc	System and application configurations
+/opt	Application
+/var/www	Web
+/var/log	Logs for sys and apps
+/var/lib	Persistent application data
+/var/backups	Backups
+/var/spool	Scheduled jobs and queued data
+/var/tmp	Persistent temporary files
+/usr/local/bin	Locally installed executables
+/usr/local/sbin	Local administrative executables
+/srv	Service-related data
+/mnt	Mounted filesystems
+/media	Removable media
+/proc	Process and kernel information
+/sys	Kernel and device information
