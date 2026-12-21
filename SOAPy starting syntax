@@ -1,0 +1,2 @@
+soapy DOMAIN/USER:password@dc [options]
+  use -h for what you are looking for
