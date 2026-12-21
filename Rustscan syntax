@@ -1,0 +1,2 @@
+rustscan -a $TARGET -- -A -ulimit 5000
+  pass all script to nmap
