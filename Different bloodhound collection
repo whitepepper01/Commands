@@ -1,0 +1,7 @@
+bloodyAD -d $DOMAIN -u $USER -p $PASSWORD -i $DC-IP get bloodhound
+
+nxc ldap $TARGET -u $USER -p $PASSWORD --bloodhound --collection All --dns-server $IP
+
+rusthound-ce -d $DOMAIN -u user@DOMAIN.LOCAL -p $PASSWORD -z
+
+bloodhound-python -u $USERNAME -p $PASSWORD -d $DOMAIN -ns $DC_IP -c All --zip
