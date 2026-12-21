@@ -1,0 +1,13 @@
+show databases;
+
+use database;
+
+show tables;
+
+if you see table, select * from [table];
+
+select version();
+select @@version();
+
+
+# taken from HackTricks wiki
