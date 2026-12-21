@@ -1,0 +1,12 @@
+powershell -c "Get-CimInstance -ClassName win32_service | Select Name,State,PathName
+
+Get-Service
+
+sc query -> running services
+
+sc queryex state=all -> all services, stopped or started
+
+sc query 'service' -> specific service
+
+wmic service get Name,State,PathName
+
