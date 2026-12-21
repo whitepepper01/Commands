@@ -1,0 +1,9 @@
+crontab -l
+
+cat /etc/crontab
+
+ls -la /etc/cron*
+
+ls -la /etc/cron.d/
+
+cat /etc/cron.d/*
