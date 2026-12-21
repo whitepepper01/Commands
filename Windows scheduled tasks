@@ -1,0 +1,3 @@
+schtasks
+
+schtasks /query /fo LIST /v 
