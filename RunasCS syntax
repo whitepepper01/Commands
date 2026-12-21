@@ -1,0 +1,2 @@
+RunasCs.exe $USER $PASSWORD "cmd /c [command]"
+  Good first possible test is 'whoami'
