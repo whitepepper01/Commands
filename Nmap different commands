@@ -1,0 +1,6 @@
+sudo nmap -Pn -sS --top-ports 1000 -T4 "$TARGET"
+  top 1000 ports
+sudo nmap -Pn -sS -p- -T4 "$TARGET"
+  all ports
+sudo nmap -sU -Pn -n -p-
+  full UDP
