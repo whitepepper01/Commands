@@ -1,0 +1,2 @@
+nxc smb $TARGET -u '' -p '' --generate-hosts-file named_file
+  named_file is the name you will give to the hosts file on local machine
