@@ -1,0 +1,2 @@
+ffuf -u http://127.0.0.1 -H "Host: FUZZ.website.local" -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt
+  Hide out certain responses with -fw [number]
