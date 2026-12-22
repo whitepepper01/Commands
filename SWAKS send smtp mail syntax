@@ -1,0 +1,20 @@
+swaks \        
+  --to 'them@them.com' \
+  --from 'you@you.com' \
+  --header 'Subject: Create subject line' \
+  --body Dear _,
+Beep beep boop, good idea to change the body here.
+From, whitepepper01' \
+  --attach-type [application-type] \
+  --server [server-hostname] \
+  --port 25 \
+  --timeout 20s \
+  --attach @file.file
+
+
+
+
+
+  Might need to figure out application type to send based on the file you are trying to do.
+  The attach is the file that most likely is a malicious intent.
+  
