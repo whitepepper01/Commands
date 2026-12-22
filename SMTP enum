@@ -1,0 +1,11 @@
+Banner grabbing: nc -nv 127.0.0.1 25
+
+Nmap basic script: nmap -vv -p25 -n --script smtp-commands 127.0.0.1
+
+Enumerating with nmap scripts, more specific
+
+  smtp-enum-users
+  smtp-open-relay
+  smtp-commands
+  smtp-brute
+  
