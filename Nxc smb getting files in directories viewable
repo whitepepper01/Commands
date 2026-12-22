@@ -1,0 +1,2 @@
+nxc smb 0.0.0.0 -u 'username' -p 'password' -M spider_plus
+  use spider_plus module to download all possible readable, except filtered
