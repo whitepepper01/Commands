@@ -1,0 +1,3 @@
+Import-Module .\credshunter.ps1
+
+.\credshunter.ps1 -Path C:\ -OutputFile loot.txt
