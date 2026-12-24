@@ -1,0 +1,8 @@
+SUB MAIN
+
+  shell("cmd /c .....")
+
+END MAIN
+
+
+Most likely this way for most macro-based open document customization. Will likely have to check the VBA for the Microsoft syntax.
