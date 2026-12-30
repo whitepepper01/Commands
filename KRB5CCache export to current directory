@@ -1,0 +1,1 @@
+export KRB5CCNAME=$(pwd)/[nameofccache].ccache
