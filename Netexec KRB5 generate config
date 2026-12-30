@@ -1,0 +1,7 @@
+nxc smb [DC] -u 'guest' -p '' --generate-krb5-file /etc/krb5.conf
+
+
+Afterwards..
+
+
+-> export KRB5_CONFIG=/etc/krb5.conf
