@@ -1,0 +1,4 @@
+C:\Program Files\MariaDB 10.6\bin\mysql.exe" -h 127.0.0.1 --protocol=tcp -u root -p[password] -e [cmd]
+  cmd example: "SHOW DATABASES"
+
+No spaces here for password.
