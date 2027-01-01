@@ -1,40 +1,37 @@
 import sys
-import csv
 
-if len(sys.argv) != 2:
-    print("Usage: python3 usergen.py names.txt")
+if len(sys.argv) != 3:
+    print("Usage: python3 usergen.py names.txt FORMAT")
     sys.exit(1)
 
-writer = csv.writer(sys.stdout)
+filename = sys.argv[1]
+format_name = sys.argv[2]
+seen = set()
 
-writer.writerow([
-    "Full Name",
-    "First.Last",
-    "F.Last",
-    "First.L",
-    "FLast",
-    "FirstL",
-    "First_Last",
-    "Last.First"
-])
-
-with open(sys.argv[1], encoding="utf-8") as file:
+with open(filename, encoding="utf-8") as file:
     for line in file:
         parts = line.strip().lower().split()
 
         if len(parts) < 2:
             continue
 
-        first = parts[0]
-        last = parts[-1]
+        first, last = parts[0], parts[-1]
 
-        writer.writerow([
-            line.strip(),
-            f"{first}.{last}",
-            f"{first[0]}.{last}",
-            f"{first}.{last[0]}",
-            f"{first[0]}{last}",
-            f"{first}{last[0]}",
-            f"{first}_{last}",
-            f"{last}.{first}"
-        ])
+        formats = {
+            "first.last": f"{first}.{last}",
+            "f.last": f"{first[0]}.{last}",
+            "first.l": f"{first}.{last[0]}",
+            "flast": f"{first[0]}{last}",
+            "firstl": f"{first}{last[0]}",
+            "first_last": f"{first}_{last}",
+            "last.first": f"{last}.{first}"
+        }
+
+        if format_name not in formats:
+            sys.exit("Invalid naming convention")
+
+        username = formats[format_name]
+
+        if username not in seen:
+            print(username)
+            seen.add(username)
