@@ -1,38 +1,40 @@
-import argparse
+import sys
+import csv
 
-parser = argparse.ArgumentParser()
-parser.add_argument("file")
-parser.add_argument(
-    "-f", "--format",
-    choices=["first.last", "f.last", "first.l",
-             "flast", "firstl", "first_last", "last.first"],
-    default="first.last"
-)
-args = parser.parse_args()
+if len(sys.argv) != 2:
+    print("Usage: python3 usergen.py names.txt")
+    sys.exit(1)
 
-seen = set()
+writer = csv.writer(sys.stdout)
 
-with open(args.file) as file:
+writer.writerow([
+    "Full Name",
+    "First.Last",
+    "F.Last",
+    "First.L",
+    "FLast",
+    "FirstL",
+    "First_Last",
+    "Last.First"
+])
+
+with open(sys.argv[1], encoding="utf-8") as file:
     for line in file:
-        parts = line.lower().strip().split()
+        parts = line.strip().lower().split()
 
         if len(parts) < 2:
             continue
 
-        first, last = parts[0], parts[-1]
+        first = parts[0]
+        last = parts[-1]
 
-        formats = {
-            "first.last": f"{first}.{last}",
-            "f.last": f"{first[0]}.{last}",
-            "first.l": f"{first}.{last[0]}",
-            "flast": f"{first[0]}{last}",
-            "firstl": f"{first}{last[0]}",
-            "first_last": f"{first}_{last}",
-            "last.first": f"{last}.{first}"
-        }
-
-        username = formats[args.format]
-
-        if username not in seen:
-            print(username)
-            seen.add(username)
+        writer.writerow([
+            line.strip(),
+            f"{first}.{last}",
+            f"{first[0]}.{last}",
+            f"{first}.{last[0]}",
+            f"{first[0]}{last}",
+            f"{first}{last[0]}",
+            f"{first}_{last}",
+            f"{last}.{first}"
+        ])
