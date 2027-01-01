@@ -1,37 +1,37 @@
 import sys
 
-if len(sys.argv) != 3:
-    print("Usage: python3 usergen.py names.txt FORMAT")
-    sys.exit(1)
+def generate_variations(first, last):
+    first_lower = first.lower()
+    last_lower = last.lower()
 
-filename = sys.argv[1]
-format_name = sys.argv[2]
-seen = set()
+    variations = [
+        f"{first_lower}.{last_lower}",          # 1. First.Last
+        f"{first_lower[0]}.{last_lower}",        # 2. FirstInitial.Last
+        f"{first_lower}.{last_lower[0]}",        # 3. First.LastInitial
+        f"{first_lower[0]}.{last_lower[0]}",     # 4. FirstInitial.LastInitial
+        f"{first_lower}{last_lower}",            # 5. FirstLast (no separator)
+        f"{first_lower}_{last_lower}",           # 6. FirstLast with underscore
+        f"{last_lower}.{first_lower}"            # 7. Last.First
+    ]
+    return variations
 
-with open(filename, encoding="utf-8") as file:
-    for line in file:
-        parts = line.strip().lower().split()
+def main():
+    input_file = 'input.txt'
+    output_file = 'output.txt'
 
-        if len(parts) < 2:
-            continue
+    with open(input_file, 'r') as infile, open(output_file, 'w') as outfile:
+        for line in infile:
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split()
+            if len(parts) < 2:
+                continue  # Skip invalid lines
+            first = parts[0]
+            last = ' '.join(parts[1:])
+            variations = generate_variations(first, last)
+            for var in variations:
+                outfile.write(var + '\n')
 
-        first, last = parts[0], parts[-1]
-
-        formats = {
-            "first.last": f"{first}.{last}",
-            "f.last": f"{first[0]}.{last}",
-            "first.l": f"{first}.{last[0]}",
-            "flast": f"{first[0]}{last}",
-            "firstl": f"{first}{last[0]}",
-            "first_last": f"{first}_{last}",
-            "last.first": f"{last}.{first}"
-        }
-
-        if format_name not in formats:
-            sys.exit("Invalid naming convention")
-
-        username = formats[format_name]
-
-        if username not in seen:
-            print(username)
-            seen.add(username)
+if __name__ == '__main__':
+    main()
