@@ -1,25 +1,38 @@
-import sys
+import argparse
 
-if len(sys.argv) != 2:
-    print("Usage: python3 generate_users.py names.txt")
-    sys.exit(1)
+parser = argparse.ArgumentParser()
+parser.add_argument("file")
+parser.add_argument(
+    "-f", "--format",
+    choices=["first.last", "f.last", "first.l",
+             "flast", "firstl", "first_last", "last.first"],
+    default="first.last"
+)
+args = parser.parse_args()
 
 seen = set()
 
-with open(sys.argv[1]) as f:
-    for line in f:
-        parts = line.strip().lower().split()
+with open(args.file) as file:
+    for line in file:
+        parts = line.lower().strip().split()
 
         if len(parts) < 2:
             continue
 
-        first = parts[0]
-        last = parts[-1]
-        username = f"{first}.{last}"
+        first, last = parts[0], parts[-1]
 
-        if username in seen:
-            print(f"Duplicate account: {username}", file=sys.stderr)
-            continue
+        formats = {
+            "first.last": f"{first}.{last}",
+            "f.last": f"{first[0]}.{last}",
+            "first.l": f"{first}.{last[0]}",
+            "flast": f"{first[0]}{last}",
+            "firstl": f"{first}{last[0]}",
+            "first_last": f"{first}_{last}",
+            "last.first": f"{last}.{first}"
+        }
 
-        seen.add(username)
-        print(username)
+        username = formats[args.format]
+
+        if username not in seen:
+            print(username)
+            seen.add(username)
